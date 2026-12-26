@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b352b">
+  <title>LocalLore — Read before you roam</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+  <script src="geography.js" defer></script>
+  <script src="editions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> LocalLore</a>
+      <nav aria-label="Main navigation">
+        <a href="#destinations">Destinations</a>
+        <button id="open-shelf" class="shelf-button" type="button">Reading list <span id="saved-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-label">THE INDIA COLLECTION</p>
+          <h1>Read before<br>you <em>roam.</em></h1>
+          <p class="hero-description">Get to know the history, culture, and everyday life of your destination in India through books before you go.</p>
+          <form id="destination-form" class="search">
+            <label class="visually-hidden" for="destination-input">City, state, union territory, or India</label>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="destination-input" list="supported-places" placeholder="Search a city or state" autocomplete="off" required>
+            <datalist id="supported-places"></datalist>
+            <button type="submit">Find books <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="suggestions" aria-label="Suggested destinations">
+            <span>Try</span>
+            <button type="button" data-place="delhi">Delhi</button>
+            <button type="button" data-place="kerala">Kerala</button>
+            <button type="button" data-place="nainital">Nainital</button>
+            <button type="button" data-place="india">All India</button>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <div class="hero-image" role="img" aria-label="A view of Jaipur, India"></div>
+          <figcaption><span aria-hidden="true">✦</span> JAIPUR, RAJASTHAN</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="recommendations" class="wrap recommendations" aria-labelledby="result-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow accent" id="result-kicker">THE DESTINATION SHELF</p>
+          <h2 id="result-title" tabindex="-1">Read your way to Jaipur</h2>
+          <p id="result-description"></p>
+          <p id="edition-summary" class="edition-summary"></p>
+        </div>
+        <div id="filters" class="book-filters">
+          <div class="filters" role="group" aria-label="Filter books by topic">
+            <button type="button" data-filter="All" aria-pressed="true">All topics</button>
+            <button type="button" data-filter="History" aria-pressed="false">History</button>
+            <button type="button" data-filter="Culture" aria-pressed="false">Culture</button>
+            <button type="button" data-filter="Fiction" aria-pressed="false">Fiction</button>
+            <button type="button" data-filter="Poetry" aria-pressed="false">Poetry</button>
+          </div>
+          <label class="language-picker" for="book-language">Edition language
+            <select id="book-language"></select>
+          </label>
+        </div>
+      </div>
+      <p id="result-status" class="visually-hidden" role="status"></p>
+      <div id="related-places" class="related-places" role="group" aria-label="Related destinations" hidden></div>
+      <div id="books" class="book-grid"></div>
+      <div class="more-results" id="more-results" hidden>
+        <p id="result-count"></p>
+        <button type="button" id="more-books">Show more books</button>
+      </div>
+      <p class="library-search" id="library-search" hidden>
+        <a id="library-link" href="https://openlibrary.org/" target="_blank" rel="noreferrer">Search Open Library for more editions ↗</a>
+      </p>
+    </section>
+    <section id="destinations" class="destination-section" aria-labelledby="destination-title">
+      <div class="wrap">
+        <p class="eyebrow accent">BROWSE THE COLLECTION</p>
+        <h2 id="destination-title">Explore India</h2>
+        <p class="directory-intro" id="directory-coverage"></p>
+        <div class="directory-bar">
+          <div id="directory-filters" class="filters" role="group" aria-label="Browse by destination type">
+            <button type="button" data-directory="state" aria-pressed="true">States</button>
+            <button type="button" data-directory="territory" aria-pressed="false">Union territories</button>
+            <button type="button" data-directory="city" aria-pressed="false">Cities &amp; towns</button>
+          </div>
+          <button type="button" class="country-link" data-place="india">See all India books <span aria-hidden="true">↗</span></button>
+        </div>
+        <div id="place-grid" class="directory-grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-content"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> LocalLore</a><span>Illustrated book cards · Edition language shown on each book</span></div>
+  </footer>
+  <dialog id="shelf" aria-labelledby="shelf-title">
+    <div class="shelf-head">
+      <h2 id="shelf-title">Your reading list</h2>
+      <form method="dialog"><button class="close-button" aria-label="Close reading list">×</button></form>
+    </div>
+    <div id="shelf-items"></div>
+  </dialog>
+</body>
+</html>
