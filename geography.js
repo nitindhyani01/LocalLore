@@ -149,7 +149,7 @@ const regions = {
     name: "Andaman and Nicobar Islands", country: "India", type: "territory", aliases: ["Andamans", "Andaman", "Nicobar", "A&N", "Andaman & Nicobar", "Andaman & Nicobar Islands"],
     books: [
       ["Islands in Flux", "Pankaj Sekhsaria", "Culture", "Andaman and Nicobar Islands", "Read reporting on island communities, conservation, and the decisions that have shaped the archipelago.", "https://atlanticbooks.com/products/islands-in-flux-the-andaman-and-nicobar-story-9789352643981", "green", "islands-in-flux"],
-      ["The Last Wave", "Pankaj Sekhsaria", "Fiction", "Andaman Islands", "Follow a newcomer to the Andamans through a novel about friendship, island forests, and pressures on Indigenous communities.", "https://www.crossword.in/products/last-wave", "gold", "last-wave"]
+      ["The Last Wave", "Pankaj Sekhsaria", "Fiction", "Andaman Islands", "Follow a newcomer to the Andamans through a novel about friendship, island forests, and pressures on Indigenous communities.", "https://openlibrary.org/search?q=The%20Last%20Wave%20Pankaj%20Sekhsaria", "gold", "last-wave"]
     ]
   },
   "chandigarh": {
@@ -320,7 +320,7 @@ const additionalCities = {
   "guwahati": {
     city: "Guwahati", country: "India", state: "Assam", aliases: ["Gauhati"],
     books: [
-      ["Early History of Kamarupa", "K. L. Barua", "History", "Kamarupa, Assam", "Read a historical study of the kingdom associated with ancient Pragjyotishpura, identified with present-day Guwahati.", "https://gsl.lbsnaa.gov.in/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=199971", "rust", "early-kamarupa"]
+      ["Early History of Kamarupa", "K. L. Barua", "History", "Kamarupa, Assam", "Read a historical study of the kingdom associated with ancient Pragjyotishpura, identified with present-day Guwahati.", "https://openlibrary.org/search?q=Early%20History%20of%20Kamarupa%20K.%20L.%20Barua", "rust", "early-kamarupa"]
     ]
   },
   "panaji": {
@@ -350,7 +350,7 @@ const additionalCities = {
   "konark": {
     city: "Konark", country: "India", state: "Odisha", aliases: ["Konarak"],
     books: [
-      ["Konark: Monumental Legacy", "Thomas E. Donaldson", "History", "Konark", "Learn about the Sun Temple’s architecture and sculpture before visiting the site.", "https://koha.iitbbs.ac.in/cgi-bin/koha/opac-detail.pl?biblionumber=13601", "rust", "konark-legacy"]
+      ["Konark: Monumental Legacy", "Thomas E. Donaldson", "History", "Konark", "Learn about the Sun Temple’s architecture and sculpture before visiting the site.", "https://openlibrary.org/search?q=Konark%3A%20Monumental%20Legacy%20Thomas%20E.%20Donaldson", "rust", "konark-legacy"]
     ]
   },
   "nainital": {
