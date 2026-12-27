@@ -5,18 +5,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1b352b">
+  <meta name="description" content="Find books on the history, culture, and literature of Indian destinations before you travel.">
   <title>LocalLore — Read before you roam</title>
-  <link rel="stylesheet" href="style.css?review=1">
+  <link rel="stylesheet" href="style.css?v=2.3">
+  <link rel="icon" href="locallore.svg" type="image/svg+xml">
+  <script src="photos.js" defer></script>
+  <script src="associates.js" defer></script>
   <script src="catalog.js" defer></script>
   <script src="geography.js" defer></script>
-  <script src="editions.js" defer></script>
-  <script src="app.js?review=1" defer></script>
+  <script src="editions.js?v=263" defer></script>
+  <script src="app.js?v=2.3" defer></script>
 </head>
 <body>
   <header class="header">
     <div class="wrap nav">
-      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> LocalLore</a>
+      <a class="brand" href="#home"><img src="locallore.svg" width="41" height="41" alt="">LocalLore</a>
       <nav aria-label="Main navigation">
+        <a id="nav-books" href="#recommendations?place=india">Books</a>
         <a href="#destinations">Destinations</a>
         <button id="open-shelf" class="shelf-button" type="button">Reading list <span id="saved-count">0</span></button>
       </nav>
@@ -32,7 +37,7 @@
           <form id="destination-form" class="search">
             <label class="visually-hidden" for="destination-input">City, state, union territory, or India</label>
             <span class="search-icon" aria-hidden="true"></span>
-            <input id="destination-input" list="supported-places" placeholder="Search a city or state" autocomplete="off" required>
+            <input id="destination-input" list="supported-places" placeholder="Search a city or state" autocomplete="off" maxlength="100" required>
             <datalist id="supported-places"></datalist>
             <button type="submit">Find books <span aria-hidden="true">↗</span></button>
           </form>
@@ -46,7 +51,8 @@
         </div>
         <figure class="hero-photo">
           <div class="hero-image" role="img" aria-label="A view of Jaipur, India"></div>
-          <figcaption><span aria-hidden="true">✦</span> JAIPUR, RAJASTHAN</figcaption>
+          <figcaption><span aria-hidden="true">✦</span><b id="photo-place">Jaipur, Rajasthan</b></figcaption>
+          <div class="credit" hidden><a id="photographer" target="_blank" rel="noopener"></a> · <a id="license" target="_blank" rel="noopener"></a></div>
         </figure>
       </div>
     </section>
@@ -58,7 +64,19 @@
           <p id="result-description"></p>
           <p id="edition-summary" class="edition-summary"></p>
         </div>
-        <div id="filters" class="book-filters">
+        <button type="button" id="copy-shelf" class="outline-button" hidden>Copy shelf link</button>
+      </div>
+      <div id="related-places" class="related-places" role="group" aria-label="Related destinations" hidden></div>
+      <div id="filters" class="book-filters">
+        <div class="filter-fields">
+          <label class="filter-field" for="book-query">Find a book
+            <input id="book-query" type="search" placeholder="Title, author, or keyword" autocomplete="off" maxlength="100">
+          </label>
+          <label class="filter-field" for="book-language">Edition language
+            <select id="book-language"></select>
+          </label>
+        </div>
+        <div class="topics-row">
           <div class="filters" role="group" aria-label="Filter books by topic">
             <button type="button" data-filter="All" aria-pressed="true">All topics</button>
             <button type="button" data-filter="History" aria-pressed="false">History</button>
@@ -66,16 +84,19 @@
             <button type="button" data-filter="Fiction" aria-pressed="false">Fiction</button>
             <button type="button" data-filter="Poetry" aria-pressed="false">Poetry</button>
           </div>
-          <label class="language-picker" for="book-language">Edition language
-            <select id="book-language"></select>
-          </label>
+          <button class="text-button" type="button" id="clear-filters" data-reset-filters hidden>Clear filters</button>
         </div>
       </div>
-      <p id="result-status" class="visually-hidden" role="status"></p>
-      <div id="related-places" class="related-places" role="group" aria-label="Related destinations" hidden></div>
+      <div class="result-bar">
+        <p id="result-count"></p>
+        <p id="result-status" class="visually-hidden" role="status"></p>
+      </div>
+      <div id="share-fallback" class="share-fallback" hidden>
+        <label for="share-url">Shelf link</label>
+        <input type="url" id="share-url" readonly>
+      </div>
       <div id="books" class="book-grid"></div>
       <div class="more-results" id="more-results" hidden>
-        <p id="result-count"></p>
         <button type="button" id="more-books">Show more books</button>
       </div>
       <p class="library-search" id="library-search" hidden>
@@ -88,25 +109,33 @@
         <h2 id="destination-title">Explore India</h2>
         <p class="directory-intro" id="directory-coverage"></p>
         <div class="directory-bar">
+          <label class="filter-field directory-search" for="directory-query">Find a destination
+            <input id="directory-query" type="search" placeholder="City, state, or union territory" autocomplete="off" maxlength="100">
+          </label>
           <div id="directory-filters" class="filters" role="group" aria-label="Browse by destination type">
-            <button type="button" data-directory="state" aria-pressed="true">States</button>
+            <button type="button" data-directory="all" aria-pressed="true">All places</button>
+            <button type="button" data-directory="state" aria-pressed="false">States</button>
             <button type="button" data-directory="territory" aria-pressed="false">Union territories</button>
             <button type="button" data-directory="city" aria-pressed="false">Cities &amp; towns</button>
           </div>
-          <button type="button" class="country-link" data-place="india">See all India books <span aria-hidden="true">↗</span></button>
         </div>
+        <p id="directory-count" class="visually-hidden" role="status"></p>
         <div id="place-grid" class="directory-grid"></div>
       </div>
     </section>
   </main>
   <footer class="footer">
-    <div class="wrap footer-content"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> LocalLore</a><span>Your reading list stays in this browser. Book links open external sites.</span></div>
+    <div class="wrap footer-content">
+      <a class="brand" href="#home"><img src="locallore.svg" width="41" height="41" alt="">LocalLore</a>
+      <p class="disclosure" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
   </footer>
   <dialog id="shelf" aria-labelledby="shelf-title">
     <div class="shelf-head">
       <h2 id="shelf-title">Your reading list</h2>
       <form method="dialog"><button class="close-button" aria-label="Close reading list">×</button></form>
     </div>
+    <button id="export-shelf" class="outline-button" type="button" hidden>Download list</button>
     <div id="shelf-items"></div>
   </dialog>
 </body>
