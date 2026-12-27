@@ -155,3 +155,5 @@ dialog::backdrop { background: #12251ec2; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+.source-link { overflow-wrap: anywhere; min-width: 0; }

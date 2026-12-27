@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1b352b">
   <title>LocalLore — Read before you roam</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?review=1">
   <script src="catalog.js" defer></script>
   <script src="geography.js" defer></script>
   <script src="editions.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?review=1" defer></script>
 </head>
 <body>
   <header class="header">
@@ -99,7 +100,7 @@
     </section>
   </main>
   <footer class="footer">
-    <div class="wrap footer-content"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> LocalLore</a><span>Illustrated book cards · Edition language shown on each book</span></div>
+    <div class="wrap footer-content"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span> LocalLore</a><span>Your reading list stays in this browser. Book links open external sites.</span></div>
   </footer>
   <dialog id="shelf" aria-labelledby="shelf-title">
     <div class="shelf-head">

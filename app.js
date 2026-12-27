@@ -99,6 +99,23 @@ function renderRelatedPlaces(place) {
   ).join("");
 }
 
+function bookSource(book) {
+  const url = new URL(book.url);
+  if (url.protocol !== "https:" || url.username || url.password ||
+      /\.pdf\b|\/downloads?\b/i.test(url.href)) {
+    return new URL("https://openlibrary.org/search?q=" + encodeURIComponent(book.title + " " + book.author));
+  }
+  return url;
+}
+
+function sourceLink(book) {
+  const url = bookSource(book);
+  const host = url.hostname.replace(/^www\./, "");
+  const label = host === "openlibrary.org" ? "Search Open Library" : host;
+  return '<a href="' + url.href.replaceAll("&", "&amp;") +
+    '" target="_blank" rel="noopener noreferrer" class="source-link">' + label + ' ↗</a>';
+}
+
 function bookCard(book) {
   return `<article class="book-card">
     <div class="book-art backdrop-${book.color}" aria-hidden="true">
@@ -115,7 +132,7 @@ function bookCard(book) {
       <p class="book-language">${bookLanguageLabel(book)}</p>
       <p class="summary">${book.summary}</p>
       <div class="book-actions">
-        <a href="${book.url}" target="_blank" rel="noreferrer" aria-label="Book details for ${book.title} (opens in a new tab)">Book details <span aria-hidden="true">↗</span></a>
+        ${sourceLink(book)}
         <button type="button" class="save" data-save="${book.id}" aria-pressed="${saved.has(book.id)}" aria-label="${saved.has(book.id) ? "Remove" : "Save"} ${book.title} ${saved.has(book.id) ? "from" : "to"} your reading list"><span aria-hidden="true">${saved.has(book.id) ? "✓" : "+"}</span></button>
       </div>
     </div>
@@ -160,7 +177,7 @@ function renderResults() {
 function renderShelf() {
   const items = books.filter(book => saved.has(book.id));
   find("#shelf-items").innerHTML = items.length
-    ? `<ul class="saved-books">${items.map(book => `<li><div><strong lang="${book.language}">${book.title}</strong><p>${book.author} · ${book.region} · ${bookLanguageLabel(book)}</p><a href="${book.url}" target="_blank" rel="noreferrer">Book details ↗</a></div><button type="button" data-save="${book.id}" aria-label="Remove ${book.title} from your reading list">Remove</button></li>`).join("")}</ul>`
+    ? `<ul class="saved-books">${items.map(book => `<li><div><strong lang="${book.language}">${book.title}</strong><p>${book.author} · ${book.region} · ${bookLanguageLabel(book)}</p>${sourceLink(book)}</div><button type="button" data-save="${book.id}" aria-label="Remove ${book.title} from your reading list">Remove</button></li>`).join("")}</ul>`
     : '<p class="empty-shelf">Save a book with the + button and it will appear here.</p>';
 }
 
